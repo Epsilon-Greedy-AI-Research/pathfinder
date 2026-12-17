@@ -1,39 +1,77 @@
+<div align="center">
+
+<img src="assets/hero-pathfinder.jpg" alt="Pathfinder — The Cartographer of Human Thought" width="100%" />
+
 # Pathfinder
 
-An agent skill that routes everyday questions into how a practitioner in that field actually thinks — across **10 Dewey Decimal classes**, **54 subdomain guides**, and **10 fallback overviews**.
+**Unlock the practitioner inside the model — even in fields you know nothing about.**
 
-Language models already hold deep specialist knowledge, yet everyday phrasing pulls out everyday answers. Ask *"Why is my bread dense?"* and you get a generic list of baking tips. Restate it as a question about *gluten development, hydration, proofing,* and *the windowpane test*, and the model reasons like a baker diagnosing a loaf. **Pathfinder** gives any AI agent that reframing map without flooding its context window.
+**English** · [简体中文](README.zh-CN.md) · [How It Changes an Answer](#how-it-changes-an-answer) · [Install](#installation) · [The 64 Field Guides](#the-map)
+
+</div>
+
+---
+
+## If You Aren't an Expert, How Do You Unlock the Expert Inside the Model?
+
+There is a persistent story people tell about Claude and other frontier models: *the model quietly adjusts its intelligence to match the person talking to it.*
+
+Watch a master baker, an appellate lawyer, or a distributed-systems engineer sit down in front of the exact same model you use. They don't paste thousand-word meta-prompts or clever tricks. They type two plain sentences — and get back an answer so sharp it reads like a colleague with twenty years in the trade. Then an intelligent layperson asks those *same weights* why their bread came out dense, whether a contract clause can hurt them, or whether an A/B test is ready to ship — and gets back a polite, surface-level encyclopedia summary.
+
+The model isn't judging you. **It is geometry in latent space.**
+
+During training, a language model absorbs two very different worlds: millions of casual web pages where people speak loosely, and dense pockets of practitioner discourse — clinical rounds, appellate briefs, engineering postmortems, culinary science. Those two worlds live in **different neighbourhoods of latent space**, and the framing of your question is the switch between them.
+
+When an expert asks a question, they effortlessly drop three or four load-bearing coordinates:
+
+- Not *"why is my bread dense?"* — **hydration, gluten development, proofing, the windowpane test.**
+- Not *"is this clause enforceable?"* — **jurisdiction, void vs. voidable, contract formation, boilerplate indemnity.**
+- Not *"conversions doubled, ship it?"* — **base rate, absolute vs. relative risk, confidence interval, multiple comparisons.**
+
+Those terms aren't jargon for show. They are **coordinates**. They pull attention out of the noisy average of the open web and drop it straight into the specialist manifold — where hard-won distinctions, named methods, and classic failure modes are already encoded in the weights.
+
+**Here is the catch: nobody is a pro in fifty-four fields.**
+
+The staff engineer signing a commercial lease isn't a lawyer. The lawyer baking sourdough on Sunday isn't a pastry chef. The founder reading a clinical trial isn't a biostatistician. The moment you step off your home turf, you lose the magic coordinates — and your agent quietly downshifts with you.
+
+**Pathfinder is the missing coordinate book.**
+
+Before your agent answers an everyday-worded or unfamiliar question, Pathfinder routes it through a **380-word** Dewey Decimal map to **one to three one-screen field guides** (~360 words each) capturing how a real practitioner in that discipline frames problems: the **key ideas**, the **distinctions experts make**, the **named methods** they reach for, and the **classic traps** outsiders walk into. Your agent reframes the problem inside expert latent space first — and answers you in plain words.
+
+<img src="assets/latent-unlock.jpg" alt="Casual phrasing stays on the surface; practitioner coordinates illuminate deep latent structure" width="100%" />
 
 ---
 
 ## How It Changes an Answer
 
-When a question arrives in plain words, sits outside familiar ground, or spans multiple disciplines, Pathfinder points the agent to one to three one-screen field guides before answering:
+When a question arrives in everyday words or crosses disciplines, Pathfinder loads only the exact mental models needed before reasoning:
 
-| Everyday question | Guides loaded | How Pathfinder reframes the reasoning |
+| What you ask in everyday words | Guides loaded | What changes inside the agent's reasoning |
 | :--- | :--- | :--- |
-| *"Why does my homemade bread come out dense?"* | [`cooking`](domains/600-technology/cooking.md) | Checks **hydration and proofing**, **gluten development** (*autolyse*, *windowpane test*), and **weight vs volume** (grams over cups); watches for classic traps like under-kneading or over-proofing. |
-| *"Is this contract clause enforceable — and should I sign?"* | [`law`](domains/300-social-sciences/law.md), [`judgment-and-decisions`](domains/100-philosophy-psychology/judgment-and-decisions.md) | Splits two fields hidden in one sentence. Under **law**: asks **jurisdiction** first, checks **contract formation** and **void vs voidable**, inspects boilerplate indemnity/arbitration clauses, and separates **legal information vs legal advice**. Under **decisions**: weighs **reversible vs irreversible** commitment, **opportunity cost**, and runs a **pre-mortem**. |
-| *"Conversions doubled in our A/B test (`p = 0.04`). Ship it?"* | [`statistics-and-probability`](domains/500-science/statistics-and-probability.md) | Separates **statistical vs practical significance** and **relative vs absolute risk** (*"from 1% to 2%"* is *"doubled"*); asks for the **confidence interval** and **effect size**; checks **multiple comparisons**, **p-hacking**, and **regression to the mean**. |
-| *"Players quit our indie game after twenty minutes."* | [`game-design`](domains/700-arts-recreation/game-design.md), [`software-engineering`](domains/000-computing-information/software-engineering.md) | Examines the **core loop**, **depth vs complexity**, and **difficulty vs punishment**; reaches for silent **playtesting** and **telemetry**; checks traps like tutorial walls of text or polishing before the core loop is fun. |
+| *"Why does my homemade bread come out dense?"* | [`cooking`](domains/600-technology/cooking.md) | Diagnoses **hydration and proofing**, **gluten development** (*autolyse*, *windowpane test*), and **weight vs. volume** (grams over cups); checks classic traps like under-kneading or over-proofing. |
+| *"Is this contract clause enforceable — and should I sign?"* | [`law`](domains/300-social-sciences/law.md), [`judgment-and-decisions`](domains/100-philosophy-psychology/judgment-and-decisions.md) | Splits two distinct fields hidden in one sentence. Under **law**: asks **jurisdiction** first, checks **contract formation** and **void vs. voidable**, inspects boilerplate indemnity/arbitration clauses, and separates **legal information vs. legal advice**. Under **decisions**: weighs **reversible vs. irreversible** commitment, **opportunity cost**, and runs a **pre-mortem**. |
+| *"Conversions doubled in our A/B test (`p = 0.04`). Ship it?"* | [`statistics-and-probability`](domains/500-science/statistics-and-probability.md) | Separates **statistical vs. practical significance** and **relative vs. absolute risk** (*"from 1% to 2%"* is *"doubled"*); asks for the **confidence interval** and **effect size**; checks **multiple comparisons**, **p-hacking**, and **regression to the mean**. |
+| *"Players quit our indie game after twenty minutes."* | [`game-design`](domains/700-arts-recreation/game-design.md), [`software-engineering`](domains/000-computing-information/software-engineering.md) | Examines the **core loop**, **depth vs. complexity**, and **difficulty vs. punishment**; reaches for silent **playtesting** and **telemetry**; checks traps like tutorial walls of text or polishing before the core loop is fun. |
 
 ---
 
-## Context Economy
+## Context Economy: 380 Words Instead of 23,000
 
-Stuffing every discipline's mental models into a permanent system prompt wastes tokens and dilutes attention. Pathfinder uses progressive disclosure across two flat directory levels:
+<img src="assets/context-cabinet.jpg" alt="One card pulled from sixty-four — progressive context loading without prompt bloat" width="100%" />
 
-- **Full library on disk**: 64 field guides (~23,150 words total) — never loaded in bulk.
-- **Always-loaded map ([`SKILL.md`](SKILL.md))**: ~380 words (one screen).
-- **Loaded per question**: **1 guide** (~360 words on average), or **at most 3 guides** via `Related:` bridges when a task spans fields.
+Stuffing every discipline's mental models into a permanent system prompt would burn tens of thousands of tokens and dilute attention on every turn. Pathfinder uses **two-level progressive disclosure**:
+
+- **Full library on disk**: **64 field guides** (~23,150 words across 10 classes) — never loaded in bulk.
+- **Always-loaded routing map ([`SKILL.md`](SKILL.md))**: **~380 words** (a single screen).
+- **Pulled per task**: **1 guide** (~360 words on average), or **at most 3 guides** via `Related:` bridges when a task spans disciplines — never a whole folder.
 
 ### The Five-Step Workflow
 
-1. **Name the field.** Route by the discipline the question actually belongs to, not the surface words it uses.
-2. **Pick from the map.** Load the closest subdomain file, or that class's `overview.md` when no subdomain fits.
-3. **Follow `Related:` bridges sparingly.** Cross-disciplinary tasks follow a file's `Related:` header up to **three files total** — never a whole folder.
-4. **Reframe, then answer.** Restate the problem in the field's terms, apply its distinctions, pick a fitting method, and check classic traps.
-5. **Speak in plain words.** Introduce a specialist term only when it carries the answer or gives the reader a precise search handle — never for show.
+1. **Name the real field.** Route by the discipline the problem actually belongs to, not the surface vocabulary it uses.
+2. **Pick from the map.** Load the closest subdomain guide, falling back to that class's `overview.md` when no subdomain fits.
+3. **Follow `Related:` bridges sparingly.** Cross-disciplinary tasks follow a file's `Related:` header up to **three files total**.
+4. **Reframe, then reason.** Restate the problem internally in the field's terms, apply its distinctions, choose a named method, and check classic traps.
+5. **Answer in plain words.** Use a specialist term only when it carries the answer or gives the person something exact to search for — never to show off.
 
 ---
 
@@ -44,10 +82,10 @@ Pathfinder is pure Markdown with zero runtime dependencies and follows the stand
 ### Codex, Antigravity, Cursor, OpenCode (`~/.agents/skills`)
 
 ```sh
-# User-wide (available across all workspaces)
+# User-wide (available across every project)
 git clone https://gitlab.com/liliMozi/pathfinder.git ~/.agents/skills/pathfinder
 
-# Or project-scoped (checked into a single repository)
+# Or project-scoped (checked into a single workspace)
 git clone https://gitlab.com/liliMozi/pathfinder.git .agents/skills/pathfinder
 ```
 
@@ -63,7 +101,7 @@ git clone https://gitlab.com/liliMozi/pathfinder.git .claude/skills/pathfinder
 
 ### Custom Agents
 
-Point your agent's instructions or skill loader at [`SKILL.md`](SKILL.md) and ensure it has file-read access to `domains/<folder>/<name>.md` relative to the skill root.
+Point your agent's instructions or skill loader at [`SKILL.md`](SKILL.md) with file-read access to `domains/<folder>/<name>.md` relative to the skill root.
 
 ---
 
@@ -92,6 +130,8 @@ The ten top-level folders follow the **Dewey Decimal main classes (`000`–`900`
 pathfinder/
 ├── SKILL.md                      # Routing guide and two-level map (loaded by the agent)
 ├── README.md                     # Human documentation (never needs loading into context)
+├── README.zh-CN.md               # Chinese documentation
+├── assets/                       # Editorial illustrations for README
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # Fallback when no subdomain fits
@@ -101,7 +141,7 @@ pathfinder/
     └── ... (through 900-history-geography/)
 ```
 
-Every domain file shares the same four-part skeleton so an agent can scan a field in one screen:
+Every field guide shares the same four-part skeleton so an agent can absorb a discipline's posture in one screen:
 
 ```markdown
 # <Field>
@@ -123,8 +163,9 @@ Related: <folder/name of up to three neighbouring guides for cross-field tasks>
 ```
 
 Why these four lenses:
-- **Key ideas** supply the load-bearing concepts that organize a problem.
-- **Distinctions experts make** split pairs that everyday talk lumps together (`risk vs uncertainty`, `void vs voidable`, `baking soda vs baking powder`).
+
+- **Key ideas** establish the load-bearing concepts that organize a problem.
+- **Distinctions experts make** split pairs that everyday talk lumps together (`risk vs. uncertainty`, `void vs. voidable`, `baking soda vs. baking powder`).
 - **Named methods** point to standard, searchable procedures practitioners actually use (`IRAC`, `git bisect`, `pre-mortem`, `OPQRST`).
 - **Classic traps** catch the errors generalists walk into before they reach the final answer.
 
