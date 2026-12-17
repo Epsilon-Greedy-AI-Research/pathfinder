@@ -63,7 +63,8 @@
   <img src="assets/oneshot-same-age.png" alt="One-Shot 实测：一句话生成 5,800 字短篇小说《同岁》排好版阅读页" width="100%" />
 </a>
 
-**[📖 点击在线打开《同岁》排版阅读网页 →](https://lilimozi.github.io/pathfinder/examples/same-age/)** · [查看原始单文件 HTML](examples/same-age/index.html)
+**[📖 在线阅读中文原版《同岁》→](https://lilimozi.github.io/pathfinder/examples/same-age/)** · **[📖 Read English Edition (*The Same Age*) →](https://lilimozi.github.io/pathfinder/examples/same-age/en/)**  
+<sub>查看原始单文件 HTML：<a href="examples/same-age/index.html">中文版</a> · <a href="examples/same-age/en/index.html">English</a></sub>
 
 </div>
 

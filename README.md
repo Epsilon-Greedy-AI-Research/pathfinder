@@ -59,11 +59,12 @@ When a question arrives in everyday words or crosses disciplines, Pathfinder loa
 
 <div align="center">
 
-<a href="https://lilimozi.github.io/pathfinder/examples/same-age/">
-  <img src="assets/oneshot-same-age.png" alt="One-shot showcase: a single casual sentence produces the typeset short story Same Age (同岁)" width="100%" />
+<a href="https://lilimozi.github.io/pathfinder/examples/same-age/en/">
+  <img src="assets/oneshot-same-age-en.png" alt="One-shot showcase: a single casual sentence produces the typeset short story The Same Age" width="100%" />
 </a>
 
-**[📖 Open the live typeset reading page (*Same Age · 同岁*) →](https://lilimozi.github.io/pathfinder/examples/same-age/)** · [View raw single-file HTML](examples/same-age/index.html)
+**[📖 Read the live typeset story in English (*The Same Age*) →](https://lilimozi.github.io/pathfinder/examples/same-age/en/)** · **[📖 阅读中文原版《同岁》→](https://lilimozi.github.io/pathfinder/examples/same-age/)**  
+<sub>Raw single-file HTML: <a href="examples/same-age/en/index.html">English</a> · <a href="examples/same-age/index.html">中文</a></sub>
 
 </div>
 
