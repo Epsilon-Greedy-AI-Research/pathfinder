@@ -6,7 +6,7 @@
 
 **哪怕踏入完全陌生的领域，也能一键唤醒大模型潜空间里的专家心智。**
 
-[English](README.md) · **简体中文** · [它如何改变回答](#它如何改变回答) · [快速安装](#快速安装) · [64 份领域心智地图](#知识版图)
+[English](README.md) · **简体中文** · [它如何改变回答](#它如何改变回答) · [One-Shot 实测案例](#one-shot-实测案例一句话直出-5800-字排版短篇同岁) · [快速安装](#快速安装) · [64 份领域心智地图](#知识版图)
 
 </div>
 
@@ -52,6 +52,25 @@
 | *“合同里这条款有法律效力吗？我该不该签？”* | [`law`](domains/300-social-sciences/law.md)、[`judgment-and-decisions`](domains/100-philosophy-psychology/judgment-and-decisions.md) | 自动拆出藏在一句话里的两个学科：**法律侧**先问 **管辖权**，核对 **合同成立要件** 与 **自始无效 vs. 可撤销**，紧盯格式条款里的赔偿与仲裁并区分 **法律信息 vs. 法律意见**；**决策侧**评估 **可逆 vs. 不可逆决策**、**机会成本** 并做一次 **事前验尸（Pre-mortem）**。 |
 | *“A/B 测试转化率翻倍了（`p = 0.04`），能全量上线吗？”* | [`statistics-and-probability`](domains/500-science/statistics-and-probability.md) | 拆开 **统计显著 vs. 实际显著** 与 **相对变化 vs. 绝对变化**（*“从 1% 到 2%”* 同样叫 *“翻倍”*）；追问 **置信区间** 与 **效应量**；排查 **多重比较 / p-hacking** 与 **均值回归**。 |
 | *“玩家玩我们做的独立游戏，二十分钟就退了。”* | [`game-design`](domains/700-arts-recreation/game-design.md)、[`software-engineering`](domains/000-computing-information/software-engineering.md) | 检视 **核心循环（Core loop）**、**深度 vs. 复杂度** 与 **挑战难度 vs. 挫败惩罚**；调用静默观察的 **试玩测试（Playtesting）** 与 **流失埋点**；排查大段文字新手教程与核心循环未成型先做美术打磨等陷阱。 |
+
+---
+
+## One-Shot 实测案例：一句话直出 5,800 字排版短篇《同岁》
+
+<div align="center">
+
+<a href="https://lilimozi.github.io/pathfinder/examples/same-age/">
+  <img src="assets/oneshot-same-age.png" alt="One-Shot 实测：一句话生成 5,800 字短篇小说《同岁》排好版阅读页" width="100%" />
+</a>
+
+**[📖 点击在线打开《同岁》排版阅读网页 →](https://lilimozi.github.io/pathfinder/examples/same-age/)** · [查看原始单文件 HTML](examples/same-age/index.html)
+
+</div>
+
+整轮对话输入只有一句大白话——`帮我写一个非常牛逼的小说放在桌面上`，零题材设定、零大纲、零文风提示。启用 `pathfinder` 后，Agent 先调取 [`storytelling-and-fiction`](domains/800-literature/storytelling-and-fiction.md) 并联动 [`astronomy`](domains/500-science/astronomy.md)，一次性交付了这篇 5,800 字的科幻书信短篇与米色纸排版阅读页：
+
+- **核心结构算术**：二十五岁的女儿乘渡船飞往二十五光年外的织女一，五十岁的母亲留在地球。渡船走捷径，光邮守光速——信在路上走二十五年，母亲二十六岁写下的信刚好在女儿二十六岁生日送达，母女从此隔着星海“同岁”了五十四年，直到母亲停在七十九岁，女儿独自读到一百岁。
+- **被激活的行家切面**：目标、冲突与代价全部压在一个“迟”字上；抓周的钢笔帽、十五岁校服兜里写着“我恨你”的纸条、过闸时没听清的两个字口型、退休发的保温杯全部遵循 **伏笔与回收（Setup and payoff）** 前后咬合；书信对白全程克制留白（**Subtext**），织女一 25.04 光年距离与每秒 274 公里赤道自转鼓出的扁球体细节则来自天文学坐标交叉核实。
 
 ---
 
@@ -133,6 +152,7 @@ pathfinder/
 ├── README.zh-CN.md               # 中文说明文档
 ├── LICENSE                       # MIT 开源许可证
 ├── assets/                       # 柔和羽化边缘版画插画
+├── examples/                     # One-Shot 实测生成网页（GitHub Pages）
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # 无贴切子领域时的主类兜底卡

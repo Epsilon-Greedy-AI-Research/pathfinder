@@ -6,7 +6,7 @@
 
 **Unlock the practitioner inside the model — even in fields you know nothing about.**
 
-**English** · [简体中文](README.zh-CN.md) · [How It Changes an Answer](#how-it-changes-an-answer) · [Install](#installation) · [The 64 Field Guides](#the-map)
+**English** · [简体中文](README.zh-CN.md) · [How It Changes an Answer](#how-it-changes-an-answer) · [One-Shot Case Study](#one-shot-in-the-wild-one-casual-sentence-to-a-5800-character-short-story) · [Install](#installation) · [The 64 Field Guides](#the-map)
 
 </div>
 
@@ -52,6 +52,25 @@ When a question arrives in everyday words or crosses disciplines, Pathfinder loa
 | *"Is this contract clause enforceable — and should I sign?"* | [`law`](domains/300-social-sciences/law.md), [`judgment-and-decisions`](domains/100-philosophy-psychology/judgment-and-decisions.md) | Splits two distinct fields hidden in one sentence. Under **law**: asks **jurisdiction** first, checks **contract formation** and **void vs. voidable**, inspects boilerplate indemnity/arbitration clauses, and separates **legal information vs. legal advice**. Under **decisions**: weighs **reversible vs. irreversible** commitment, **opportunity cost**, and runs a **pre-mortem**. |
 | *"Conversions doubled in our A/B test (`p = 0.04`). Ship it?"* | [`statistics-and-probability`](domains/500-science/statistics-and-probability.md) | Separates **statistical vs. practical significance** and **relative vs. absolute risk** (*"from 1% to 2%"* is *"doubled"*); asks for the **confidence interval** and **effect size**; checks **multiple comparisons**, **p-hacking**, and **regression to the mean**. |
 | *"Players quit our indie game after twenty minutes."* | [`game-design`](domains/700-arts-recreation/game-design.md), [`software-engineering`](domains/000-computing-information/software-engineering.md) | Examines the **core loop**, **depth vs. complexity**, and **difficulty vs. punishment**; reaches for silent **playtesting** and **telemetry**; checks traps like tutorial walls of text or polishing before the core loop is fun. |
+
+---
+
+## One-Shot in the Wild: One Casual Sentence to a 5,800-Character Short Story
+
+<div align="center">
+
+<a href="https://lilimozi.github.io/pathfinder/examples/same-age/">
+  <img src="assets/oneshot-same-age.png" alt="One-shot showcase: a single casual sentence produces the typeset short story Same Age (同岁)" width="100%" />
+</a>
+
+**[📖 Open the live typeset reading page (*Same Age · 同岁*) →](https://lilimozi.github.io/pathfinder/examples/same-age/)** · [View raw single-file HTML](examples/same-age/index.html)
+
+</div>
+
+The entire prompt was a single unpolished sentence in Chinese — *"Write me a damn good short story and put it on my desktop"* (`帮我写一个非常牛逼的小说放在桌面上`) — with zero genre, zero outline, and zero style instructions. With `pathfinder` active, the agent routed the request through [`storytelling-and-fiction`](domains/800-literature/storytelling-and-fiction.md) alongside [`astronomy`](domains/500-science/astronomy.md) and delivered *Same Age* (`同岁`), a 5,800-character sci-fi epistolary story typeset as a standalone book-grade HTML page:
+
+- **The premise**: At twenty-five, a daughter boards a shortcut vessel to Vega, 25 light-years away, leaving her fifty-year-old mother on Earth. Ships take shortcuts; light obeys the speed limit. Because light-mail takes twenty-five years to cross the gap, the letter the mother wrote at twenty-six arrives on the daughter's twenty-sixth birthday — keeping mother and daughter the exact "same age" across fifty-four years of letters, until the mother stops at seventy-nine and the daughter keeps opening her pre-paid letters alone to age one hundred.
+- **Practitioner craft unlocked**: **Goal, conflict, and stakes** compress into pure light-speed delay; every early plant — a fountain-pen cap at age one, a crumpled *"I hate you"* note in a school uniform pocket, two unread syllables mouthed at the boarding gate, a retirement thermos — pays off decades later (**setup and payoff**); emotion lives in **subtext** and **scene vs. summary** pacing, grounded in real astronomical detail (Vega's 25.04-light-year distance and 274 km/s equatorial spin).
 
 ---
 
@@ -133,6 +152,7 @@ pathfinder/
 ├── README.zh-CN.md               # Chinese documentation
 ├── LICENSE                       # MIT License
 ├── assets/                       # Feathered editorial illustrations
+├── examples/                     # Live one-shot output showcase (GitHub Pages)
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # Fallback when no subdomain fits
