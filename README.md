@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero-pathfinder.jpg" alt="Pathfinder — The Cartographer of Human Thought" width="100%" />
+<img src="assets/hero-pathfinder.png" alt="Pathfinder — Coordinates into expert latent space" width="100%" />
 
 # Pathfinder
 
@@ -16,29 +16,29 @@
 
 There is a persistent story people tell about Claude and other frontier models: *the model quietly adjusts its intelligence to match the person talking to it.*
 
-Watch a master baker, an appellate lawyer, or a distributed-systems engineer sit down in front of the exact same model you use. They don't paste thousand-word meta-prompts or clever tricks. They type two plain sentences — and get back an answer so sharp it reads like a colleague with twenty years in the trade. Then an intelligent layperson asks those *same weights* why their bread came out dense, whether a contract clause can hurt them, or whether an A/B test is ready to ship — and gets back a polite, surface-level encyclopedia summary.
+Watch a master baker, an appellate lawyer, or a distributed-systems engineer sit down in front of the exact same model you use. With two plain sentences and zero prompt tricks, they get back an answer so sharp it reads like a colleague with twenty years in the trade. Then an intelligent layperson asks those *same weights* why their bread came out dense, whether a contract clause can hurt them, or whether an A/B test is ready to ship — and gets back a polite, surface-level encyclopedia summary.
 
-The model isn't judging you. **It is geometry in latent space.**
+**What separates those two answers is geometry in latent space.**
 
 During training, a language model absorbs two very different worlds: millions of casual web pages where people speak loosely, and dense pockets of practitioner discourse — clinical rounds, appellate briefs, engineering postmortems, culinary science. Those two worlds live in **different neighbourhoods of latent space**, and the framing of your question is the switch between them.
 
-When an expert asks a question, they effortlessly drop three or four load-bearing coordinates:
+When an expert asks a question, they naturally drop three or four load-bearing concepts:
 
-- Not *"why is my bread dense?"* — **hydration, gluten development, proofing, the windowpane test.**
-- Not *"is this clause enforceable?"* — **jurisdiction, void vs. voidable, contract formation, boilerplate indemnity.**
-- Not *"conversions doubled, ship it?"* — **base rate, absolute vs. relative risk, confidence interval, multiple comparisons.**
+- A **dense loaf of bread** turns on **hydration, gluten development, proofing, and the windowpane test**.
+- A **questionable contract clause** opens with **jurisdiction, void vs. voidable, contract formation, and boilerplate indemnity**.
+- A **doubled A/B test metric** hinges on **base rates, absolute vs. relative risk, confidence intervals, and multiple comparisons**.
 
-Those terms aren't jargon for show. They are **coordinates**. They pull attention out of the noisy average of the open web and drop it straight into the specialist manifold — where hard-won distinctions, named methods, and classic failure modes are already encoded in the weights.
+**Those terms act as coordinates.** They pull attention out of the noisy average of the open web and drop it straight into the specialist manifold — where hard-won distinctions, named methods, and classic failure modes already sit waiting in the weights.
 
-**Here is the catch: nobody is a pro in fifty-four fields.**
+**Here is the catch: nobody commands fifty-four disciplines.**
 
-The staff engineer signing a commercial lease isn't a lawyer. The lawyer baking sourdough on Sunday isn't a pastry chef. The founder reading a clinical trial isn't a biostatistician. The moment you step off your home turf, you lose the magic coordinates — and your agent quietly downshifts with you.
+A staff engineer still has to sign a commercial lease; an appellate lawyer bakes sourdough on Sunday; a founder has to make sense of a clinical trial. The moment you step off your home turf, you lose the coordinates — and your agent quietly downshifts with you.
 
 **Pathfinder is the missing coordinate book.**
 
 Before your agent answers an everyday-worded or unfamiliar question, Pathfinder routes it through a **380-word** Dewey Decimal map to **one to three one-screen field guides** (~360 words each) capturing how a real practitioner in that discipline frames problems: the **key ideas**, the **distinctions experts make**, the **named methods** they reach for, and the **classic traps** outsiders walk into. Your agent reframes the problem inside expert latent space first — and answers you in plain words.
 
-<img src="assets/latent-unlock.jpg" alt="Casual phrasing stays on the surface; practitioner coordinates illuminate deep latent structure" width="100%" />
+<img src="assets/latent-unlock.png" alt="Casual phrasing stays on the surface; practitioner coordinates illuminate deep latent structure" width="100%" />
 
 ---
 
@@ -57,21 +57,21 @@ When a question arrives in everyday words or crosses disciplines, Pathfinder loa
 
 ## Context Economy: 380 Words Instead of 23,000
 
-<img src="assets/context-cabinet.jpg" alt="One card pulled from sixty-four — progressive context loading without prompt bloat" width="100%" />
+<img src="assets/context-cabinet.png" alt="One card pulled from sixty-four — progressive context loading without prompt bloat" width="100%" />
 
 Stuffing every discipline's mental models into a permanent system prompt would burn tens of thousands of tokens and dilute attention on every turn. Pathfinder uses **two-level progressive disclosure**:
 
-- **Full library on disk**: **64 field guides** (~23,150 words across 10 classes) — never loaded in bulk.
+- **Full library on disk**: **64 field guides** (~23,150 words across 10 classes), kept on disk until needed.
 - **Always-loaded routing map ([`SKILL.md`](SKILL.md))**: **~380 words** (a single screen).
-- **Pulled per task**: **1 guide** (~360 words on average), or **at most 3 guides** via `Related:` bridges when a task spans disciplines — never a whole folder.
+- **Pulled per task**: **1 guide** (~360 words on average), or **up to 3 guides** via `Related:` bridges when a task spans disciplines.
 
 ### The Five-Step Workflow
 
-1. **Name the real field.** Route by the discipline the problem actually belongs to, not the surface vocabulary it uses.
+1. **Name the underlying field.** Look past everyday phrasing to identify the discipline that actually governs the problem.
 2. **Pick from the map.** Load the closest subdomain guide, falling back to that class's `overview.md` when no subdomain fits.
 3. **Follow `Related:` bridges sparingly.** Cross-disciplinary tasks follow a file's `Related:` header up to **three files total**.
 4. **Reframe, then reason.** Restate the problem internally in the field's terms, apply its distinctions, choose a named method, and check classic traps.
-5. **Answer in plain words.** Use a specialist term only when it carries the answer or gives the person something exact to search for — never to show off.
+5. **Answer in plain words.** Introduce a specialist term only when it carries the answer or gives the reader an exact search handle, explaining it briefly along the way.
 
 ---
 
@@ -83,20 +83,20 @@ Pathfinder is pure Markdown with zero runtime dependencies and follows the stand
 
 ```sh
 # User-wide (available across every project)
-git clone https://gitlab.com/liliMozi/pathfinder.git ~/.agents/skills/pathfinder
+git clone https://github.com/liliMozi/pathfinder.git ~/.agents/skills/pathfinder
 
 # Or project-scoped (checked into a single workspace)
-git clone https://gitlab.com/liliMozi/pathfinder.git .agents/skills/pathfinder
+git clone https://github.com/liliMozi/pathfinder.git .agents/skills/pathfinder
 ```
 
 ### Claude Code (`~/.claude/skills`)
 
 ```sh
 # Personal skill
-git clone https://gitlab.com/liliMozi/pathfinder.git ~/.claude/skills/pathfinder
+git clone https://github.com/liliMozi/pathfinder.git ~/.claude/skills/pathfinder
 
 # Or project skill
-git clone https://gitlab.com/liliMozi/pathfinder.git .claude/skills/pathfinder
+git clone https://github.com/liliMozi/pathfinder.git .claude/skills/pathfinder
 ```
 
 ### Custom Agents
@@ -107,7 +107,7 @@ Point your agent's instructions or skill loader at [`SKILL.md`](SKILL.md) with f
 
 ## The Map
 
-The ten top-level folders follow the **Dewey Decimal main classes (`000`–`900`)** — a top-level partition of human knowledge librarians settled long ago. Inside each class, the **54 subdomains** are chosen for what people actually ask about rather than copied from Dewey's hundred divisions. Every class also carries an `overview.md` fallback.
+The ten top-level folders follow the **Dewey Decimal main classes (`000`–`900`)** — a top-level partition of human knowledge librarians settled long ago. Inside each class, the **54 subdomains** follow the questions people actually bring to an agent in daily work and life. Every class also carries an `overview.md` fallback.
 
 | Class | Domain & Overview | Subdomains |
 | :--- | :--- | :--- |
@@ -129,9 +129,10 @@ The ten top-level folders follow the **Dewey Decimal main classes (`000`–`900`
 ```text
 pathfinder/
 ├── SKILL.md                      # Routing guide and two-level map (loaded by the agent)
-├── README.md                     # Human documentation (never needs loading into context)
+├── README.md                     # English documentation (kept out of agent context)
 ├── README.zh-CN.md               # Chinese documentation
-├── assets/                       # Editorial illustrations for README
+├── LICENSE                       # MIT License
+├── assets/                       # Feathered editorial illustrations
 └── domains/
     ├── 000-computing-information/
     │   ├── overview.md           # Fallback when no subdomain fits
@@ -175,19 +176,23 @@ Why these four lenses:
 
 Contributions that sharpen existing lines or cover high-demand subdomains are welcome. Every file follows four editorial rules:
 
-1. **Precise, not fancy.** A term earns its line only if knowing it changes the answer.
-2. **One line each.** If an entry needs a paragraph, the file is turning into a textbook.
+1. **Every term must earn its place.** Include a concept only when knowing it changes the answer.
+2. **One line each.** Once an entry needs a paragraph, the guide starts turning into a textbook.
 3. **Standard names only.** Use the exact term a practitioner would type into a search box.
-4. **Keep each file near one screen (~350–450 words).** Small enough that loading three files never crowds the user's actual task.
+4. **Keep each file near one screen (~350–450 words).** Small enough that loading three files leaves full room for the user's actual task.
 
 ### Adding a Subdomain
 
 1. Copy the skeleton above into `domains/<folder>/<new-name>.md`.
 2. Add `<new-name>` to that folder's list in [`SKILL.md`](SKILL.md), and reference it in the `Related:` header of up to three neighbouring files.
-3. **Stop at two directory levels.** If a file outgrows one screen, split it into two sibling subdomains rather than adding a third level.
+3. **Keep the tree to two directory levels.** Split an overgrown file into two sibling subdomains inside the same class folder.
 
 ---
 
 ## Boundaries
 
-Pathfinder guides **how to frame and check** a problem; it is not a database of facts, citations, or current regulations. Agents should still verify facts, figures, dates, jurisdictions, and safety-critical details through primary sources, and state plainly when a doctor, lawyer, accountant, or other licensed professional is needed.
+Pathfinder shapes **how an agent frames and stress-tests** a problem. Facts, figures, dates, jurisdictions, and safety-critical claims still demand primary sources — along with a clear referral whenever a doctor, lawyer, accountant, or other licensed professional is needed.
+
+## License
+
+Released under the [MIT License](LICENSE).
